@@ -4,7 +4,7 @@ const JUMP_VELOCITY = 4
 const sensitivity = 0.003
 const BOB_FREQ: float = 3.0
 const BOB_AMP: float = 0.08
-
+@export var loss: int = 0
 var SPEED = 3
 var crouch = 0
 var t_bob: float = 0.0
@@ -19,6 +19,10 @@ var held_object = null
 var sync_position: Vector3 = Vector3.ZERO
 var sync_rotation: float = 0.0
 var spawn_point = position
+var clock = 0.0
+var is_resetting: bool = false
+
+@onready var label = $CanvasLayer/Label
 @onready var head: Node3D = $Head
 @onready var spring_arm: SpringArm3D = $Head/SpringArm3D
 @onready var camera: Camera3D = $Head/SpringArm3D/Camera3D
@@ -52,7 +56,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			raycast.get_collider().hide()
 			held_object = raycast.get_collider
 	if Input.is_key_pressed(KEY_R) and not event.is_echo():
-		reset()
+		reset(1)
 func update_camera_mode() -> void:
 	if is_third_person:
 		spring_arm.spring_length = third_person_distance
@@ -61,7 +65,7 @@ func update_camera_mode() -> void:
 		spring_arm.spring_length = 0.0
 		mesh.hide()
 
-func _physics_process(delta: float) -> void:
+func _physics_process(delta) -> void:
 	if Input.is_key_pressed(KEY_ESCAPE):
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	if Input.is_key_pressed(KEY_TAB):
@@ -131,7 +135,20 @@ func crouching(delta: float) -> void:
 		resistance = 1.0
 	cam_height = lerp(cam_height, target_height, delta * 10.0)
 
-func reset() -> void:
-	position = spawn_point
+func reset(check) -> void:
+	if is_resetting:
+		return
+		
+	is_resetting = true
+	
+	# Use set_deferred so physics engine safely updates position
+	set_deferred("position", spawn_point)
+	
+	if check == 0:
+		loss += 1
+		
+	# Wait one physics frame before allowing another reset
+	await get_tree().physics_frame
+	is_resetting = false
 func checkpoint():
 	spawn_point = position

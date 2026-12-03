@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cltn8vp0kv3ci" path="res://Player.gd" id="1_onrkg"]
 [ext_resource type="PackedScene" uid="uid://b8nw2p6lyqhtm" path="res://Assets/Hamster/fantasy_hamster_animation.glb" id="2_i3pqv"]
+[ext_resource type="Script" uid="uid://16gvpvky5fb1" path="res://Score.gd" id="3_i3pqv"]
+[ext_resource type="Script" uid="uid://bcle8xgok2d0l" path="res://Loss.gd" id="4_hqtel"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tor2n"]
 size = Vector3(1.2418365, 1.1989746, 1.8184814)
@@ -16,6 +18,9 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 metadata/_snap_enabled = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_i3pqv"]
+font_size = 32
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_pkg7o"]
 properties/0/path = NodePath(".:position")
@@ -134,6 +139,23 @@ shape = SubResource("BoxShape3D_tor2n")
 position = Vector2(576, 324)
 scale = Vector2(0.2, 0.2)
 texture = SubResource("GradientTexture2D_nnw4l")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1842617689]
+offset_right = 180.0
+offset_bottom = 144.0
+label_settings = SubResource("LabelSettings_i3pqv")
+script = ExtResource("3_i3pqv")
+
+[node name="Label2" type="Label" parent="CanvasLayer" unique_id=1317372356]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -180.0
+offset_bottom = 144.0
+grow_horizontal = 0
+label_settings = SubResource("LabelSettings_i3pqv")
+horizontal_alignment = 2
+script = ExtResource("4_hqtel")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1306656608]
 replication_config = SubResource("SceneReplicationConfig_pkg7o")
