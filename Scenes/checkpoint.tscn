@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cg1ijaexe31fg"]
 
-[ext_resource type="Script" uid="uid://dy57iq2sgm8cw" path="res://checkpoint.gd" id="1_luqgl"]
+[ext_resource type="Script" uid="uid://dy57iq2sgm8cw" path="res://Scripts/checkpoint.gd" id="1_luqgl"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m4ira"]
 albedo_color = Color(0.71405476, 0.12109668, 0.23085544, 1)

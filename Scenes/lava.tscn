@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bjv6wpqxd64bp"]
 
-[ext_resource type="Script" uid="uid://cv3fla1ykf0t6" path="res://Spikes.gd" id="1_jefjt"]
+[ext_resource type="Script" uid="uid://cv3fla1ykf0t6" path="res://Scripts/Spikes.gd" id="1_jefjt"]
 [ext_resource type="Shader" uid="uid://bupyqgff84ihd" path="res://new_shader.gdshader" id="2_duv81"]
-[ext_resource type="Script" uid="uid://psvl6hvvv18w" path="res://Lava.gd" id="3_0b4v3"]
+[ext_resource type="Script" uid="uid://psvl6hvvv18w" path="res://Scripts/Lava.gd" id="3_0b4v3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nnw4l"]
 render_priority = 0

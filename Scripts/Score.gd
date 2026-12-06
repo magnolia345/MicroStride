@@ -1,9 +1,10 @@
 extends Label
 
 var time_elapsed: float = 0.0
-
+@onready var main_parent = get_parent().get_parent()
 func _process(delta: float) -> void:
-	time_elapsed += delta
+	if main_parent.start_clock == 1:
+		time_elapsed += delta
 	
 	var total_seconds: int = int(time_elapsed)
 	@warning_ignore("integer_division")
@@ -15,3 +16,4 @@ func _process(delta: float) -> void:
 	
 
 	text = "%02d:%02d:%02d.%03d" % [hours, minutes, seconds, milliseconds]
+	

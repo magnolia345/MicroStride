@@ -1,0 +1,523 @@
+[gd_scene format=3 uid="uid://d0ta1ruytdwwk"]
+
+[ext_resource type="PackedScene" uid="uid://boxr7qvjr4xym" path="res://Scenes/rotating_spikes.tscn" id="1_c5t2i"]
+[ext_resource type="PackedScene" uid="uid://cg1ijaexe31fg" path="res://Scenes/checkpoint.tscn" id="1_k7acu"]
+[ext_resource type="PackedScene" uid="uid://c0y4pit70p0d4" path="res://Scenes/spikes.tscn" id="2_5v1tr"]
+[ext_resource type="PackedScene" uid="uid://cwvnsj36ywpyn" path="res://Scenes/player.tscn" id="3_0fj1v"]
+[ext_resource type="Texture2D" uid="uid://bbfj3yrl4srjj" path="res://Assets/Brick.jpg" id="4_ikia7"]
+[ext_resource type="Texture2D" uid="uid://6k3jrsshqkqn" path="res://Assets/Brick2.jpg" id="5_7yui6"]
+[ext_resource type="Texture2D" uid="uid://csfjbimh3ptw" path="res://Assets/Wood.jpeg" id="6_c5t2i"]
+[ext_resource type="PackedScene" uid="uid://dgbxh7a0o3us2" path="res://Scenes/moving_spikes.tscn" id="7_e0ngr"]
+[ext_resource type="PackedScene" uid="uid://cb73c3vfg2g18" path="res://Scenes/up_down_spikes.tscn" id="8_kn0ld"]
+[ext_resource type="PackedScene" uid="uid://b8qai1luced4r" path="res://Scenes/Pushable.tscn" id="9_5v1tr"]
+[ext_resource type="PackedScene" uid="uid://cuagbvl4rbdjn" path="res://Scenes/objects.tscn" id="9_7yui6"]
+[ext_resource type="PackedScene" uid="uid://fl6dgpbv7s8u" path="res://Scenes/button.tscn" id="10_0fj1v"]
+[ext_resource type="PackedScene" uid="uid://gd8iui62rii6" path="res://Scenes/door.tscn" id="11_ikia7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f3sb7"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_fj7yv"]
+sky_material = SubResource("ProceduralSkyMaterial_f3sb7")
+
+[sub_resource type="Environment" id="Environment_tlwt5"]
+background_mode = 2
+sky = SubResource("Sky_fj7yv")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nnw4l"]
+albedo_texture = ExtResource("4_ikia7")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aqk2v"]
+albedo_texture = ExtResource("5_7yui6")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_75kfu"]
+albedo_texture = ExtResource("6_c5t2i")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pkg7o"]
+albedo_texture = ExtResource("6_c5t2i")
+uv1_triplanar = true
+
+[node name="World" type="Node3D" unique_id=1320225548]
+
+[node name="Rotating Spike" type="Node3D" parent="." unique_id=370089300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.2096863)
+
+[node name="Rotating Spikes" parent="Rotating Spike" unique_id=1585815778 instance=ExtResource("1_c5t2i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.996, 0, 4.5)
+
+[node name="Rotating Spikes4" parent="Rotating Spike" unique_id=1734258655 instance=ExtResource("1_c5t2i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.996, 0, 8)
+
+[node name="Rotating Spikes5" parent="Rotating Spike" unique_id=86210977 instance=ExtResource("1_c5t2i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.996, 0, 11.5)
+
+[node name="Rotating Spikes2" parent="Rotating Spike" unique_id=206607459 instance=ExtResource("1_c5t2i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.996, 0, 1)
+
+[node name="Rotating Spikes3" parent="Rotating Spike" unique_id=40057421 instance=ExtResource("1_c5t2i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.996, 0, -2.5)
+
+[node name="Checkpoints" type="Node3D" parent="." unique_id=600886092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0801744, 1.6601529, 0)
+
+[node name="Checkpoint2" parent="Checkpoints" unique_id=2101332341 instance=ExtResource("1_k7acu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.72768, -0.8300519, 1.2786555)
+
+[node name="Checkpoint3" parent="Checkpoints" unique_id=185090397 instance=ExtResource("1_k7acu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.49773, -0.8300519, -5.284044)
+
+[node name="Checkpoint" parent="Checkpoints" unique_id=1890242311 instance=ExtResource("1_k7acu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.497719, -0.8300519, -5.0685163)
+
+[node name="Spike" type="Node3D" parent="." unique_id=1403582103]
+
+[node name="Spikes" parent="Spike" unique_id=620688602 instance=ExtResource("2_5v1tr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.782532, 0.116611004, 11.350359)
+visible = false
+
+[node name="Tools" type="Node3D" parent="." unique_id=417204924]
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=619382433]
+transform = Transform3D(1, -1.4901161e-08, -1.4901161e-08, -1.4901161e-08, 1, -2.9802322e-08, -1.4901161e-08, 0, 1, 38.84055, -0.38550043, 1.5502915)
+use_collision = true
+size = Vector3(93.54371, 0.2290039, 20.86084)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=158088725]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 28.602282, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=1099447312 node_paths=PackedStringArray("tools") instance=ExtResource("3_0fj1v")]
+tools = NodePath("../Tools")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1050893874]
+environment = SubResource("Environment_tlwt5")
+
+[node name="Wall0" type="CSGCombiner3D" parent="." unique_id=1367561882]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, -7.693008, 3.1768575, 1.5504341)
+material_override = SubResource("StandardMaterial3D_nnw4l")
+use_collision = true
+
+[node name="Wall1" type="CSGBox3D" parent="Wall0" unique_id=956247347]
+use_collision = true
+size = Vector3(20.843018, 0.383667, 6.9039)
+
+[node name="Wall2" type="CSGBox3D" parent="Wall0" unique_id=743535786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0056996346, -11.077594, 0)
+use_collision = true
+size = Vector3(20.843018, 0.383667, 6.9039)
+
+[node name="Wall3" type="CSGBox3D" parent="Wall0" unique_id=850985938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005700469, -26.094769, 0)
+use_collision = true
+size = Vector3(20.843018, 0.383667, 6.9039)
+
+[node name="Wall4" type="CSGBox3D" parent="Wall0" unique_id=1690442244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0057008266, -28.910286, 0)
+use_collision = true
+size = Vector3(20.843018, 0.383667, 6.9039)
+
+[node name="Wall5" type="CSGBox3D" parent="Wall0" unique_id=1692852122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005701065, -35.68648, 0)
+use_collision = true
+size = Vector3(20.843018, 0.383667, 6.9039)
+
+[node name="Wall7" type="CSGBox3D" parent="Wall0" unique_id=1095975554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0784254, -44.806065, -7.1525574e-07)
+use_collision = true
+size = Vector3(6.697571, 0.383667, 6.9039)
+
+[node name="Wall11" type="CSGBox3D" parent="Wall0" unique_id=1073146265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.820842, -40.71136, -7.1525574e-07)
+use_collision = true
+size = Vector3(7.212738, 0.383667, 6.9039)
+
+[node name="Wall12" type="CSGBox3D" parent="Wall0" unique_id=426805151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7913494, -41.830006, -3.8146973e-06)
+use_collision = true
+size = Vector3(5.049555, 0.383667, 6.9039)
+
+[node name="Wall9" type="CSGBox3D" parent="Wall0" unique_id=882473768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.712785, -50.692333, -3.8146973e-06)
+use_collision = true
+size = Vector3(6.8303986, 0.383667, 6.9039)
+
+[node name="Wall18" type="CSGBox3D" parent="Wall0" unique_id=340188848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7127857, -57.779545, -4.053116e-06)
+use_collision = true
+size = Vector3(6.8303986, 0.383667, 6.9039)
+
+[node name="Wall19" type="CSGBox3D" parent="Wall0" unique_id=2140490494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.848852, -56.087868, -5.00679e-06)
+use_collision = true
+size = Vector3(4.5582657, 0.383667, 6.9039)
+
+[node name="Wall20" type="CSGBox3D" parent="Wall0" unique_id=817006580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.874813, -52.641853, -5.9604645e-06)
+use_collision = true
+size = Vector3(2.6101875, 0.383667, 6.9039)
+
+[node name="Wall21" type="CSGBox3D" parent="Wall0" unique_id=616359077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.874813, -48.29589, -6.198883e-06)
+use_collision = true
+size = Vector3(2.6101875, 0.383667, 6.9039)
+
+[node name="Wall22" type="CSGBox3D" parent="Wall0" unique_id=1851492949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.874813, -46.439342, -6.4373016e-06)
+use_collision = true
+size = Vector3(2.6101875, 0.383667, 6.9039)
+
+[node name="Wall13" type="CSGBox3D" parent="Wall0" unique_id=1139533110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.722481, -49.06882, -3.33786e-06)
+use_collision = true
+size = Vector3(6.8303986, 0.383667, 6.9039)
+
+[node name="Wall15" type="CSGBox3D" parent="Wall0" unique_id=1678772677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8905516, -54.075806, -3.8146973e-06)
+use_collision = true
+size = Vector3(6.8303986, 0.383667, 6.9039)
+
+[node name="Wall16" type="CSGBox3D" parent="Wall0" unique_id=1312446558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.469926, -61.281647, -3.8146973e-06)
+use_collision = true
+size = Vector3(9.67165, 0.383667, 6.9039)
+
+[node name="Wall17" type="CSGBox3D" parent="Wall0" unique_id=1488046156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1884928, -65.22906, -4.529953e-06)
+use_collision = true
+size = Vector3(14.234516, 0.383667, 6.9039)
+
+[node name="Wall14" type="CSGBox3D" parent="Wall0" unique_id=427257000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9047372, -44.71937, -5.00679e-06)
+use_collision = true
+size = Vector3(6.8303986, 0.383667, 6.9039)
+
+[node name="Wall10" type="CSGBox3D" parent="Wall0" unique_id=689783207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1493695, -38.04759, -4.053116e-06)
+use_collision = true
+size = Vector3(13.95723, 0.383667, 6.9039)
+
+[node name="Wall6" type="CSGBox3D" parent="Wall0" unique_id=1170689696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005702615, -71.26708, 0)
+use_collision = true
+size = Vector3(20.843018, 0.383667, 6.9039)
+
+[node name="Wall8" type="CSGBox3D" parent="Wall0" unique_id=1383775577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0057029724, -77.93022, 0)
+use_collision = true
+size = Vector3(20.843018, 0.383667, 6.9039)
+
+[node name="Wall23" type="CSGBox3D" parent="Wall0" unique_id=25550801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0057036877, -93.26163, 0)
+use_collision = true
+size = Vector3(20.843018, 0.383667, 6.9039)
+
+[node name="Door1" type="CSGBox3D" parent="Wall0" unique_id=153195010]
+transform = Transform3D(-4.371139e-08, -4.371139e-08, 1, -1, 1.9106855e-15, -4.371139e-08, 0, -1, -4.371139e-08, 5.183545, -11.183435, -1.3396168)
+operation = 2
+
+[node name="Door2" type="CSGBox3D" parent="Wall0" unique_id=724690288]
+transform = Transform3D(-4.371139e-08, -4.371139e-08, 1, -1, 1.9106855e-15, -4.371139e-08, 0, -1, -4.371139e-08, -6.857148, -26.204464, -1.3396168)
+operation = 2
+
+[node name="Door3" type="CSGBox3D" parent="Wall0" unique_id=1470880106]
+transform = Transform3D(-4.371139e-08, -4.371139e-08, 1, -1, 1.9106855e-15, -4.371139e-08, 0, -1, -4.371139e-08, 8.89515, -28.975054, 2.232806)
+operation = 2
+
+[node name="Door4" type="CSGBox3D" parent="Wall0" unique_id=1309751675]
+transform = Transform3D(-4.371139e-08, -4.371139e-08, 1, -1, 1.9106855e-15, -4.371139e-08, 0, -1, -4.371139e-08, -4.7728024, -35.64831, 0.045162916)
+operation = 2
+
+[node name="Door5" type="CSGBox3D" parent="Wall0" unique_id=1365239458]
+transform = Transform3D(-4.3711385e-08, -4.3711392e-08, 1, -1, -4.371139e-08, -4.371139e-08, 4.3711392e-08, -1, -4.371139e-08, -8.34465e-07, -71.35455, 3.2536032)
+operation = 2
+size = Vector3(0.95116013, 2.451, 1)
+
+[node name="Door6" type="CSGBox3D" parent="Wall0" unique_id=1461449983]
+transform = Transform3D(-4.3711385e-08, -4.3711392e-08, 1, -1, -4.371139e-08, -4.371139e-08, 4.3711392e-08, -1, -4.371139e-08, -6.5466146, -77.76626, 3.2536035)
+operation = 2
+size = Vector3(0.95116013, 2.451, 1)
+
+[node name="Node3D" type="Node3D" parent="Wall0" unique_id=1385786718]
+transform = Transform3D(-4.371139e-08, -4.371139e-08, 1, -1, 1.9106855e-15, -4.371139e-08, 0, -1, -4.371139e-08, 8.89515, -28.975054, 2.232806)
+
+[node name="Wall90" type="CSGCombiner3D" parent="." unique_id=1728322002]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, -7.693008, 3.1768575, 1.5504341)
+material_override = SubResource("StandardMaterial3D_aqk2v")
+use_collision = true
+
+[node name="Wall1" type="CSGBox3D" parent="Wall90" unique_id=1859521289]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 10.214058, -46.551712, -4.7683716e-07)
+use_collision = true
+size = Vector3(92.93722, 0.383667, 6.9039)
+
+[node name="Wall2" type="CSGBox3D" parent="Wall90" unique_id=1389276064]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 7.774308, -85.466644, -1.66893e-06)
+use_collision = true
+size = Vector3(15.107351, 0.383667, 6.9039)
+
+[node name="Wall4" type="CSGBox3D" parent="Wall90" unique_id=1348224748]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -10.213999, -46.730938, 0)
+use_collision = true
+size = Vector3(93.29625, 0.383667, 6.9039)
+
+[node name="Wall3" type="CSGBox3D" parent="Wall90" unique_id=47364559]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.52298856, -47.8301, -4.7683716e-07)
+use_collision = true
+size = Vector3(16.294489, 0.384, 6.904)
+
+[node name="Wall5" type="CSGBox3D" parent="Wall90" unique_id=1451993679]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 3.3860862, -39.89661, -7.1525574e-07)
+use_collision = true
+size = Vector3(3.853015, 0.384, 6.904)
+
+[node name="Wall6" type="CSGBox3D" parent="Wall90" unique_id=2105550984]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 6.137513, -43.24221, -7.1525574e-07)
+use_collision = true
+size = Vector3(3.1135192, 0.384, 6.904)
+
+[node name="Wall8" type="CSGBox3D" parent="Wall90" unique_id=837480937]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 3.4390275, -52.57881, -7.1525574e-07)
+use_collision = true
+size = Vector3(3.853015, 0.384, 6.904)
+
+[node name="Wall9" type="CSGBox3D" parent="Wall90" unique_id=2070210535]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 5.5803432, -54.3503, -7.1525574e-07)
+use_collision = true
+size = Vector3(3.853015, 0.384, 6.904)
+
+[node name="Wall12" type="CSGBox3D" parent="Wall90" unique_id=846679998]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 5.5803432, -47.36374, -7.1525574e-07)
+use_collision = true
+size = Vector3(2.2460923, 0.384, 6.904)
+
+[node name="Wall10" type="CSGBox3D" parent="Wall90" unique_id=1395696183]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 7.991087, -53.408195, -1.66893e-06)
+use_collision = true
+size = Vector3(1.849359, 0.384, 6.904)
+
+[node name="Wall11" type="CSGBox3D" parent="Wall90" unique_id=1631867428]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 7.991087, -47.864548, -2.861023e-06)
+use_collision = true
+size = Vector3(1.0473617, 0.384, 6.904)
+
+[node name="Wall7" type="CSGBox3D" parent="Wall90" unique_id=295726730]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.573265, -59.83267, -4.7683716e-07)
+use_collision = true
+size = Vector3(3.2443786, 0.384, 6.904)
+
+[node name="Wall13" type="CSGBox3D" parent="Wall90" unique_id=1378222533]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.9394004, -66.74957, -9.536743e-07)
+use_collision = true
+size = Vector3(3.2443786, 0.384, 6.904)
+
+[node name="Room1" type="CSGCombiner3D" parent="." unique_id=446898999]
+material_override = SubResource("StandardMaterial3D_75kfu")
+use_collision = true
+
+[node name="Platform1" type="CSGBox3D" parent="Room1" unique_id=945957367]
+transform = Transform3D(1, 0, 0, 0, 0.9795952, 0.20098093, 0, -0.20098093, 0.9795952, 3.0722792, 0.36103487, 0.00029480457)
+size = Vector3(0.34362793, 0.11425781, 1)
+
+[node name="Platform2" type="CSGBox3D" parent="Room1" unique_id=849235134]
+transform = Transform3D(1, 0, 0, 0, 0.9986112, -0.05268472, 0, 0.05268472, 0.9986112, 2.9916472, 0.722, 1.4058714)
+size = Vector3(0.5043335, 0.11425781, 1)
+
+[node name="Platform3" type="CSGBox3D" parent="Room1" unique_id=95922863]
+transform = Transform3D(1, 0, 0, 0, 0.99062306, 0.13662344, 0, -0.13662344, 0.99062306, 2.9916472, 1.4367828, 2.8219564)
+size = Vector3(0.5043335, 0.11425781, 1)
+
+[node name="Platform4" type="CSGBox3D" parent="Room1" unique_id=910695338]
+transform = Transform3D(1, 0, 0, 0, 0.9999814, -0.006098971, 0, 0.006098971, 0.9999814, 2.9916472, 2.2021015, 4.0493393)
+size = Vector3(0.5043335, 0.11425781, 1)
+
+[node name="Platform5" type="CSGBox3D" parent="Room1" unique_id=1332313661]
+transform = Transform3D(1, 0, 0, 0, 0.9813566, -0.19219592, 0, 0.19219592, 0.9813566, 2.9916472, 2.8697543, 5.2466655)
+size = Vector3(0.5043335, 0.11425781, 1)
+
+[node name="Platform6" type="CSGBox3D" parent="Room1" unique_id=1538853055]
+transform = Transform3D(1, 0, 0, 0, 0.9881116, 0.15373819, 0, -0.15373819, 0.9881116, 2.9916472, 3.5488791, 6.7484555)
+size = Vector3(0.5043335, 0.11425781, 1)
+
+[node name="Room2" type="CSGCombiner3D" parent="." unique_id=337810713]
+material_override = SubResource("StandardMaterial3D_75kfu")
+use_collision = true
+
+[node name="Platform" type="CSGBox3D" parent="Room2" unique_id=1644283379]
+transform = Transform3D(1, 0, 0, 0, 0.9795952, 0.20098093, 0, -0.20098093, 0.9795952, 5.609605, 3.6264634, -7.9351377)
+size = Vector3(1.2855835, 0.11425781, 1)
+
+[node name="Rope" type="CSGCylinder3D" parent="Room2" unique_id=1373351173]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 10.964657, 3.835238, 6.756954)
+radius = 0.04
+height = 15.230286
+
+[node name="Rope2" type="CSGCylinder3D" parent="Room2" unique_id=1507258483]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 10.964657, 3.835238, -5.13936)
+radius = 0.04
+height = 15.230286
+
+[node name="Rope3" type="CSGCylinder3D" parent="Room2" unique_id=927800134]
+transform = Transform3D(2.8649504e-08, -0.6554243, 0.7552609, -1, -4.371139e-08, -1.7763568e-15, 3.3013503e-08, -0.7552609, -0.6554243, 11.438, 3.835238, -1.1260319)
+radius = 0.04
+height = 20.875198
+
+[node name="Room3" type="Node3D" parent="." unique_id=73286991]
+
+[node name="Moving Spikes" type="Node3D" parent="Room3" unique_id=784342547]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, -7.693008, 3.1768575, 1.5504341)
+
+[node name="Moving Spikes" parent="Room3/Moving Spikes" unique_id=81199276 instance=ExtResource("7_e0ngr")]
+transform = Transform3D(-4.371139e-08, -4.371139e-08, 1, -1, 1.9106855e-15, -4.371139e-08, 0, -1, -4.371139e-08, -4.1493225, -26.775507, 3.0379953)
+
+[node name="Moving Spikes2" parent="Room3/Moving Spikes" unique_id=688032291 instance=ExtResource("7_e0ngr")]
+transform = Transform3D(-4.371139e-08, -4.371139e-08, 1, -1, 1.9106855e-15, -4.371139e-08, 0, -1, -4.371139e-08, 1.8545647, -26.77501, 3.0378573)
+
+[node name="Moving Spikes3" parent="Room3/Moving Spikes" unique_id=32279586 instance=ExtResource("7_e0ngr")]
+transform = Transform3D(-4.371139e-08, -4.371139e-08, 1, -1, 1.9106855e-15, -4.371139e-08, 0, -1, -4.371139e-08, 7.857383, -26.775507, 3.0379946)
+
+[node name="Room4" type="CSGCombiner3D" parent="." unique_id=1307942069]
+material_override = SubResource("StandardMaterial3D_pkg7o")
+use_collision = true
+
+[node name="Rope1" type="CSGCylinder3D" parent="Room4" unique_id=856547257]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.3711392e-08, 0, 0, 0, 1, 24.691782, 2.480752, 6.564768)
+radius = 0.04
+height = 6.787819
+
+[node name="Rope2" type="CSGCylinder3D" parent="Room4" unique_id=807395340]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 24.691782, 1.7425146, 1.1643991)
+radius = 0.04
+height = 6.787819
+
+[node name="Rope3" type="CSGCylinder3D" parent="Room4" unique_id=943070934]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.3711392e-08, 0, 0, 0, 1, 24.691782, 2.480752, -3.3025944)
+radius = 0.02
+height = 6.787819
+
+[node name="Platform1" type="CSGBox3D" parent="Room4" unique_id=1497571609]
+transform = Transform3D(1, 0, 0, 0, 0.9795952, 0.20098093, 0, -0.20098093, 0.9795952, 21.515703, 0.11107373, 10.338491)
+size = Vector3(0.21661377, 0.11425781, 1)
+
+[node name="Platform2" type="CSGBox3D" parent="Room4" unique_id=1404249847]
+transform = Transform3D(1, 0, 0, 0, 0.9809389, -0.19431658, 0, 0.19431658, 0.9809389, 21.515703, 0.53268707, 8.931607)
+size = Vector3(0.21661377, 0.11425781, 1)
+
+[node name="Platform3" type="CSGBox3D" parent="Room4" unique_id=861101699]
+transform = Transform3D(1, 0, 0, 0, 0.9809389, -0.19431658, 0, 0.19431658, 0.9809389, 21.515703, 1.2692713, 7.657831)
+size = Vector3(0.21661377, 0.11425781, 1)
+
+[node name="Platform4" type="CSGBox3D" parent="Room4" unique_id=807198908]
+transform = Transform3D(1, 0, 0, 0, 0.998638, 0.052174777, 0, -0.052174777, 0.998638, 21.515703, 1.9653255, 6.4466667)
+size = Vector3(0.21661377, 0.11425781, 1)
+
+[node name="Platform5" type="CSGBox3D" parent="Room4" unique_id=662432954]
+transform = Transform3D(1, 0, 0, 0, 0.998638, 0.052174777, 0, -0.052174777, 0.998638, 27.767529, 1.9653255, 6.4466667)
+size = Vector3(0.14814758, 0.11425781, 1)
+
+[node name="Platform6" type="CSGBox3D" parent="Room4" unique_id=525982979]
+transform = Transform3D(1, 0, 0, 0, 0.99240375, -0.123023674, 0, 0.123023674, 0.99240375, 27.767529, 2.2863069, 4.8669863)
+size = Vector3(0.14814758, 0.11425781, 1)
+
+[node name="Platform7" type="CSGBox3D" parent="Room4" unique_id=814618386]
+transform = Transform3D(1, 0, 0, 0, 0.9649467, -0.26244608, 0, 0.26244608, 0.9649467, 27.699793, 2.7064176, 3.7821145)
+size = Vector3(0.28361893, 0.11425781, 1)
+
+[node name="Platform8" type="CSGBox3D" parent="Room4" unique_id=626865816]
+transform = Transform3D(1, 0, 0, 0, 0.9599732, 0.28009182, 0, -0.28009182, 0.9599732, 27.767529, 2.7064176, 2.3628974)
+size = Vector3(0.14814758, 0.11425781, 1)
+
+[node name="Platform9" type="CSGBox3D" parent="Room4" unique_id=1160663037]
+transform = Transform3D(1, 0, 0, 0, 0.9599732, 0.28009182, 0, -0.28009182, 0.9599732, 21.396172, 1.2418269, 0.5553639)
+size = Vector3(0.09445953, 0.11425781, 1)
+
+[node name="Platform10" type="CSGBox3D" parent="Room4" unique_id=1054011562]
+transform = Transform3D(1, 0, 0, 0, 0.96385014, -0.2664448, 0, 0.2664448, 0.96385014, 21.396172, 1.6518308, -0.638438)
+size = Vector3(0.09445953, 0.11425781, 1)
+
+[node name="Platform11" type="CSGBox3D" parent="Room4" unique_id=1275770932]
+transform = Transform3D(1, 0, 0, 0, 0.9582994, 0.28576648, 0, -0.28576648, 0.9582994, 21.396172, 2.0524592, -1.6194831)
+size = Vector3(0.09445953, 0.11425781, 1)
+
+[node name="Platform12" type="CSGBox3D" parent="Room4" unique_id=130044888]
+transform = Transform3D(1, 0, 0, 0, 0.93391496, -0.3574956, 0, 0.3574956, 0.93391496, 21.396172, 2.5464656, -2.7125483)
+size = Vector3(0.09445953, 0.11425781, 1)
+
+[node name="Up_Down Spikes" parent="Room4" unique_id=431699969 instance=ExtResource("8_kn0ld")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 27.73, -1.8821726, 3.696)
+
+[node name="Up_Down Spikes2" parent="Room4" unique_id=1817207057 instance=ExtResource("8_kn0ld")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 27.73, -2.389, 4.984)
+
+[node name="Room5" type="Node3D" parent="." unique_id=618785901]
+
+[node name="Objects" parent="Room5" unique_id=540480078 instance=ExtResource("9_7yui6")]
+transform = Transform3D(0.8305952, 0, 0.55687666, 0, 1, 0, -0.55687666, 0, 0.8305952, 66.621796, -0.118189245, -5.303444)
+
+[node name="Objects8" parent="Room5" unique_id=1101540658 instance=ExtResource("9_7yui6")]
+transform = Transform3D(0.47177127, 0, 0.88172096, 0, 1, 0, -0.88172096, 0, 0.47177127, 66.621796, -0.118189245, -1.7235613)
+
+[node name="Objects12" parent="Room5" unique_id=1637825305 instance=ExtResource("9_7yui6")]
+transform = Transform3D(-0.8735778, 0, 0.4866845, 0, 1, 0, -0.4866845, 0, -0.8735778, 64.66633, -0.118189245, -3.6040773)
+
+[node name="Objects9" parent="Room5" unique_id=928756508 instance=ExtResource("9_7yui6")]
+transform = Transform3D(0.47177127, 0, 0.88172096, 0, 1, 0, -0.88172096, 0, 0.47177127, 68.53867, -0.118189245, -1.7235613)
+
+[node name="Objects4" parent="Room5" unique_id=956360704 instance=ExtResource("9_7yui6")]
+transform = Transform3D(0.8764335, 0, 0.48152298, 0, 1, 0, -0.48152298, 0, 0.8764335, 66.621796, -0.118189245, 3.2690077)
+
+[node name="Objects7" parent="Room5" unique_id=940784013 instance=ExtResource("9_7yui6")]
+transform = Transform3D(0.81237876, 0, 0.5831302, 0, 1, 0, -0.5831302, 0, 0.81237876, 67.97886, -0.118189245, 0.22388554)
+
+[node name="Objects10" parent="Room5" unique_id=1407660855 instance=ExtResource("9_7yui6")]
+transform = Transform3D(0.81237876, 0, 0.5831302, 0, 1, 0, -0.5831302, 0, 0.81237876, 68.78929, -0.118189245, 3.4286942)
+
+[node name="Objects11" parent="Room5" unique_id=1757567944 instance=ExtResource("9_7yui6")]
+transform = Transform3D(0.7963938, 0, -0.6047784, 0, 1, 0, 0.6047784, 0, 0.7963938, 68.78929, -0.118189245, 6.3775687)
+
+[node name="Objects5" parent="Room5" unique_id=1436271511 instance=ExtResource("9_7yui6")]
+transform = Transform3D(0.9201321, 0, 0.39160815, 0, 1, 0, -0.39160815, 0, 0.9201321, 67.36661, -0.118189245, 9.517934)
+
+[node name="Objects2" parent="Room5" unique_id=1534055666 instance=ExtResource("9_7yui6")]
+transform = Transform3D(0.8903979, 0, -0.45518297, 0, 1, 0, 0.45518297, 0, 0.8903979, 66.304245, -0.118189245, -3.7691476)
+
+[node name="Objects3" parent="Room5" unique_id=1466235055 instance=ExtResource("9_7yui6")]
+transform = Transform3D(0.7598549, 0, 0.65009266, 0, 1, 0, -0.65009266, 0, 0.7598549, 66.9745, -0.118189245, 5.690451)
+
+[node name="Objects6" parent="Room5" unique_id=962700973 instance=ExtResource("9_7yui6")]
+transform = Transform3D(0.6363349, 0, -0.7714129, 0, 1, 0, 0.7714129, 0, 0.6363349, 65.725395, -0.118189245, 7.379954)
+
+[node name="Box" type="Node3D" parent="." unique_id=491342274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.661533, 0, 0)
+
+[node name="Pushable" parent="Box" unique_id=662980010 instance=ExtResource("9_5v1tr")]
+transform = Transform3D(0.8935507, 0, 0.44896236, 0, 1, 0, -0.44896236, 0, 0.8935507, 35.20281, -0.0007548332, -4.2409654)
+
+[node name="Boxes" parent="Box" unique_id=1800150348 instance=ExtResource("9_5v1tr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.741066, 0.053062916, 7.976412)
+
+[node name="Buttons" type="Node3D" parent="." unique_id=269781423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9729915, 0, 0)
+
+[node name="Button1" parent="Buttons" unique_id=692832834 node_paths=PackedStringArray("target_door") instance=ExtResource("10_0fj1v")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 31.329716, -0.27967, -6.3549304)
+target_door = NodePath("../../Doors/Door1")
+
+[node name="Button2" parent="Buttons" unique_id=112261697 node_paths=PackedStringArray("target_door") instance=ExtResource("10_0fj1v")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 68.875336, -0.27967, 1.3453543)
+target_door = NodePath("../../Doors/Door2")
+
+[node name="Doors" type="Node3D" parent="." unique_id=187398281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9729915, 0, 0)
+
+[node name="Door1" parent="Doors" unique_id=1518065793 instance=ExtResource("11_ikia7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.543495, 0.86056674, 1.5473881)
+
+[node name="Door2" parent="Doors" unique_id=1176230197 instance=ExtResource("11_ikia7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.19715, 0.86056674, -5.0297074)

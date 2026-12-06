@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://vpgaoevd0fc0"]
 
-[ext_resource type="Script" uid="uid://buixie7a1ykgh" path="res://Enemy.gd" id="1_4gyqm"]
+[ext_resource type="Script" uid="uid://buixie7a1ykgh" path="res://Scripts/Enemy.gd" id="1_4gyqm"]
 [ext_resource type="PackedScene" uid="uid://dldmbhh7lm3ty" path="res://Assets/Enemy/cat_walk.glb" id="1_7k104"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8ey20"]

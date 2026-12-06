@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://gd8iui62rii6"]
+
+[ext_resource type="Script" uid="uid://cl65ynw5gmn5q" path="res://Scripts/door.gd" id="1_w6aom"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_75kfu"]
+albedo_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m4ira"]
+albedo_color = Color(0.4392157, 0.5019608, 0.5647059, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nnw4l"]
+size = Vector3(0.107421875, 2.4489746, 0.91015625)
+
+[node name="Door" type="Node3D" unique_id=1518065793]
+script = ExtResource("1_w6aom")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=824557877]
+material_override = SubResource("StandardMaterial3D_75kfu")
+use_collision = true
+size = Vector3(0.123291016, 2.451416, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1516071995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
+material_override = SubResource("StandardMaterial3D_m4ira")
+use_collision = true
+size = Vector3(0.186, 2.451, 0.2)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=150399528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
+material_override = SubResource("StandardMaterial3D_m4ira")
+use_collision = true
+size = Vector3(0.186, 2.451, 0.2)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=2071143789]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1707984740]
+shape = SubResource("BoxShape3D_nnw4l")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

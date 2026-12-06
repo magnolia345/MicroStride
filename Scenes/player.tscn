@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cwvnsj36ywpyn"]
 
-[ext_resource type="Script" uid="uid://cltn8vp0kv3ci" path="res://Player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://cltn8vp0kv3ci" path="res://Scripts/Player.gd" id="1_onrkg"]
 [ext_resource type="PackedScene" uid="uid://b8nw2p6lyqhtm" path="res://Assets/Hamster/fantasy_hamster_animation.glb" id="2_i3pqv"]
-[ext_resource type="Script" uid="uid://16gvpvky5fb1" path="res://Score.gd" id="3_i3pqv"]
-[ext_resource type="Script" uid="uid://bcle8xgok2d0l" path="res://Loss.gd" id="4_hqtel"]
+[ext_resource type="Script" uid="uid://16gvpvky5fb1" path="res://Scripts/Score.gd" id="3_i3pqv"]
+[ext_resource type="Script" uid="uid://bcle8xgok2d0l" path="res://Scripts/Loss.gd" id="4_hqtel"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tor2n"]
 size = Vector3(1.2418365, 1.1989746, 1.8184814)

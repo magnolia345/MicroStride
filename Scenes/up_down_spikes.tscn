@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cb73c3vfg2g18"]
 
 [ext_resource type="Texture2D" uid="uid://dpm61vc1ns8i0" path="res://Assets/Textures/Metal/metal.jpg" id="1_6gwgj"]
-[ext_resource type="Script" uid="uid://ba6sfh6soau2k" path="res://up_down_spikes.gd" id="1_qoy31"]
-[ext_resource type="PackedScene" uid="uid://c0y4pit70p0d4" path="res://spikes.tscn" id="2_qoy31"]
+[ext_resource type="Script" uid="uid://ba6sfh6soau2k" path="res://Scripts/up_down_spikes.gd" id="1_qoy31"]
+[ext_resource type="PackedScene" uid="uid://c0y4pit70p0d4" path="res://Scenes/spikes.tscn" id="2_qoy31"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qoy31"]
 albedo_texture = ExtResource("1_6gwgj")

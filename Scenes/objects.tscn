@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cuagbvl4rbdjn"]
+
+[ext_resource type="PackedScene" uid="uid://6ima4hq3uw3d" path="res://Assets/Decor/Crate/wooden_crate.glb" id="1_wwfwh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d2tnk"]
+size = Vector3(1.107666, 0.89160156, 1.1054688)
+
+[node name="Objects" type="Node3D" unique_id=540480078]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1875804313]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=250544541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28857422, 0)
+shape = SubResource("BoxShape3D_d2tnk")
+
+[node name="Sketchfab_Scene" parent="StaticBody3D" unique_id=2127806646 instance=ExtResource("1_wwfwh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14465731, 0)

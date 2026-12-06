@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b8qai1luced4r"]
+
+[ext_resource type="Script" uid="uid://pdfleikv7iun" path="res://Scripts/pushable.gd" id="1_fcu0i"]
+[ext_resource type="PackedScene" uid="uid://6ima4hq3uw3d" path="res://Assets/Decor/Crate/wooden_crate.glb" id="1_nvyb3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nnw4l"]
+size = Vector3(1.107666, 0.89160156, 1.1054688)
+
+[node name="Pushable" type="RigidBody3D" unique_id=662980010 groups=["pushable"]]
+script = ExtResource("1_fcu0i")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1776743051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28857422, 0)
+shape = SubResource("BoxShape3D_nnw4l")
+
+[node name="Sketchfab_Scene" parent="." unique_id=2127806646 instance=ExtResource("1_nvyb3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14465731, 0)

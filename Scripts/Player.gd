@@ -4,7 +4,13 @@ const JUMP_VELOCITY = 4
 const sensitivity = 0.003
 const BOB_FREQ: float = 3.0
 const BOB_AMP: float = 0.08
+
 @export var loss: int = 0
+@export var push_force: float = 40.0
+@export var tools: Node3D
+@export var gravity: float = 20.0
+@export var fall_multiplier: float = 1.5
+
 var SPEED = 3
 var crouch = 0
 var t_bob: float = 0.0
@@ -15,12 +21,12 @@ var is_third_person = true
 var third_person_distance = 1.2
 var turn_timer: float = 0.0
 var held_object = null
-# Add these variables near the top of your player script
 var sync_position: Vector3 = Vector3.ZERO
 var sync_rotation: float = 0.0
-var spawn_point = position
+var spawn_point: Vector3
 var clock = 0.0
 var is_resetting: bool = false
+@export var start_clock = 0
 
 @onready var label = $CanvasLayer/Label
 @onready var head: Node3D = $Head
@@ -30,33 +36,39 @@ var is_resetting: bool = false
 @onready var model_pivot: Node3D = $Node3D
 @onready var animation: AnimationPlayer = $Node3D/Sketchfab_Scene/AnimationPlayer
 @onready var raycast = $Head/SpringArm3D/Camera3D/RayCast3D
-@export var tools: Node3D
-@export var gravity: float = 20.0
-@export var fall_multiplier: float = 1.5
+
 func _ready() -> void:
+	print("Player script loaded successfully!")
+	spawn_point = position
 	spring_arm.add_excluded_object(get_rid())
 	spring_arm.margin = 0.3
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.is_echo():
+		if event.keycode == KEY_R:
+			print("R key detected! Calling reset...")
+			reset(1)
+		elif event.keycode == KEY_V:
+			is_third_person = not is_third_person
+			update_camera_mode()
+		elif event.keycode == KEY_E:
+			if tools and tools.is_ancestor_of(raycast.get_collider()):
+				raycast.get_collider().hide()
+				held_object = raycast.get_collider()
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"): # Escape key
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			
 	if event is InputEventMouseMotion:
 		head.rotate_y(-event.relative.x * sensitivity)
 		spring_arm.rotate_x(-event.relative.y * sensitivity)
 		spring_arm.rotation.x = clamp(spring_arm.rotation.x, deg_to_rad(-40), deg_to_rad(20))
-		
-	if event is InputEventKey and event.pressed and event.keycode == KEY_V and not event.is_echo():
-		is_third_person = not is_third_person
-		update_camera_mode()
-	if Input.is_key_pressed(KEY_E) and not event.is_echo():
-		if tools.is_ancestor_of(raycast.get_collider()):
-			raycast.get_collider().hide()
-			held_object = raycast.get_collider
-	if Input.is_key_pressed(KEY_R) and not event.is_echo():
-		reset(1)
+
 func update_camera_mode() -> void:
 	if is_third_person:
 		spring_arm.spring_length = third_person_distance
@@ -65,7 +77,10 @@ func update_camera_mode() -> void:
 		spring_arm.spring_length = 0.0
 		mesh.hide()
 
-func _physics_process(delta) -> void:
+func _physics_process(delta: float) -> void:
+	if abs(velocity.x)  > 0.1 or abs(velocity.z)  > 0.1 or velocity.y > 0.1:
+		start_clock = 1
+
 	if Input.is_key_pressed(KEY_ESCAPE):
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	if Input.is_key_pressed(KEY_TAB):
@@ -92,8 +107,17 @@ func _physics_process(delta) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
-
 	move_and_slide()
+
+	# Push any RigidBody3D in the "pushable" group after moving
+	for i in range(get_slide_collision_count()):
+		var collision := get_slide_collision(i)
+		var collider := collision.get_collider()
+		
+		if collider is RigidBody3D and collider.is_in_group("pushable"):
+			var push_dir := -collision.get_normal()
+			push_dir.y = 0.0
+			collider.apply_central_force(push_dir.normalized() * push_force)
 
 	if turn_timer > 0.0:
 		turn_timer -= delta
@@ -123,7 +147,6 @@ func _physics_process(delta) -> void:
 	current_bob = current_bob.lerp(bob, delta * 10.0)
 	head.position = Vector3(0, cam_height, 0) + current_bob
 
-
 func crouching(delta: float) -> void:
 	var target_height = 1.5
 	if Input.is_key_pressed(KEY_C) and is_on_floor():
@@ -135,14 +158,23 @@ func crouching(delta: float) -> void:
 		resistance = 1.0
 	cam_height = lerp(cam_height, target_height, delta * 10.0)
 
-func reset(check) -> void:
+func reset(check: int) -> void:
 	if is_resetting:
 		return
 		
 	is_resetting = true
 	
-	# Use set_deferred so physics engine safely updates position
+	# Reset player position and velocity
 	set_deferred("position", spawn_point)
+	velocity = Vector3.ZERO
+	
+	# Reset all pushable boxes
+	var boxes = get_tree().get_nodes_in_group("pushable")
+	print("Boxes found in group: ", boxes.size())
+	for box in boxes:
+		print("Checking node: ", box.name, " | has reset_box: ", box.has_method("reset_box"))
+		if box.has_method("reset_box"):
+			box.reset_box()
 	
 	if check == 0:
 		loss += 1
@@ -150,5 +182,6 @@ func reset(check) -> void:
 	# Wait one physics frame before allowing another reset
 	await get_tree().physics_frame
 	is_resetting = false
-func checkpoint():
+
+func checkpoint() -> void:
 	spawn_point = position

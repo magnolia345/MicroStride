@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c0y4pit70p0d4"]
 
-[ext_resource type="Script" uid="uid://cv3fla1ykf0t6" path="res://Spikes.gd" id="1_s0g1x"]
+[ext_resource type="Script" uid="uid://cv3fla1ykf0t6" path="res://Scripts/Spikes.gd" id="1_s0g1x"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_il2c7"]
 albedo_color = Color(0.8720353, 0.01643268, 2.5220514e-05, 1)

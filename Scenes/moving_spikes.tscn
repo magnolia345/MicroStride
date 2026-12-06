@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dgbxh7a0o3us2"]
 
-[ext_resource type="Script" uid="uid://wkhurhxmjnhq" path="res://Moving_Spikes.gd" id="1_5sxar"]
-[ext_resource type="PackedScene" uid="uid://c0y4pit70p0d4" path="res://spikes.tscn" id="2_7nqcn"]
+[ext_resource type="Script" uid="uid://wkhurhxmjnhq" path="res://Scripts/Moving_Spikes.gd" id="1_5sxar"]
+[ext_resource type="PackedScene" uid="uid://c0y4pit70p0d4" path="res://Scenes/spikes.tscn" id="2_7nqcn"]
 [ext_resource type="Texture2D" uid="uid://dpm61vc1ns8i0" path="res://Assets/Textures/Metal/metal.jpg" id="2_omfgn"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1xfn0"]
