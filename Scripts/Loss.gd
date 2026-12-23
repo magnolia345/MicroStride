@@ -1,7 +1,16 @@
 extends Label
 
-@onready var main_parent = get_parent().get_parent()
+var player: Node = null
 
-func _process(delta: float) -> void:
+func _ready() -> void:
+	player = get_tree().get_first_node_in_group("player")
 
-	text = "%01d" % main_parent.loss
+func _process(_delta: float) -> void:
+	if player == null:
+		player = get_tree().get_first_node_in_group("player")
+		if player == null:
+			return
+
+	var current_loss = player.get("loss")
+	if current_loss != null:
+		text = "%01d" % current_loss

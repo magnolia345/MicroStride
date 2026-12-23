@@ -14,6 +14,7 @@ script = ExtResource("1_qoy31")
 
 [node name="Spikes" parent="Body" unique_id=620688602 instance=ExtResource("2_qoy31")]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 1.5451863, 0)
+visible = true
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="Body" unique_id=1421585251]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5916543, 0)

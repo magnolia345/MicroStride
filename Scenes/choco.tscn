@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://c6auv6mbtqd2w"]
+
+[ext_resource type="Script" uid="uid://cywykgcwx5dsg" path="res://Scripts/choco.gd" id="1_alrw0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m4ira"]
+albedo_color = Color(0.23137255, 0.11764706, 0.0627451, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_75kfu"]
+albedo_color = Color(0.23137255, 0.11764706, 0.0627451, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nnw4l"]
+top_radius = 0.3
+bottom_radius = 0.35
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_il2c7"]
+albedo_color = Color(0.23137255, 0.11764706, 0.0627451, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nnw4l"]
+albedo_color = Color(0.69803923, 0.13333334, 0.13333334, 1)
+roughness = 0.25
+clearcoat_enabled = true
+clearcoat = 0.4
+clearcoat_roughness = 0.2
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_68qm7"]
+data = PackedVector3Array(-0.016784668, -0.3881836, 0.2265625, -0.016784668, -0.3881836, -0.2265625, -0.016784668, 0.3881836, -0.2265625, 0.016784668, -0.3881836, -0.2265625, -0.016784668, -0.3881836, -0.2265625, -0.016784668, -0.3881836, 0.2265625, -0.016784668, 0.3881836, -0.2265625, -0.016784668, -0.3881836, -0.2265625, 0.016784668, -0.3881836, -0.2265625, -0.016784668, 0.3881836, -0.2265625, -0.016784668, 0.3881836, 0.2265625, -0.016784668, -0.3881836, 0.2265625, -0.016784668, -0.3881836, 0.2265625, -0.016784668, 0.3881836, 0.2265625, 0.016784668, 0.3881836, 0.2265625, 0.016784668, 0.3881836, 0.2265625, -0.016784668, 0.3881836, 0.2265625, -0.016784668, 0.3881836, -0.2265625, -0.016784668, -0.3881836, 0.2265625, 0.016784668, -0.3881836, 0.2265625, 0.016784668, -0.3881836, -0.2265625, 0.016784668, 0.3881836, 0.2265625, 0.016784668, -0.3881836, 0.2265625, -0.016784668, -0.3881836, 0.2265625, 0.016784668, -0.3881836, -0.2265625, 0.016784668, -0.3881836, 0.2265625, 0.016784668, 0.3881836, 0.2265625, 0.016784668, -0.3881836, -0.2265625, 0.016784668, 0.3881836, -0.2265625, -0.016784668, 0.3881836, -0.2265625, -0.016784668, 0.3881836, -0.2265625, 0.016784668, 0.3881836, -0.2265625, 0.016784668, 0.3881836, 0.2265625, 0.016784668, 0.3881836, 0.2265625, 0.016784668, 0.3881836, -0.2265625, 0.016784668, -0.3881836, -0.2265625)
+
+[node name="Choco" type="Node3D" unique_id=940292921]
+script = ExtResource("1_alrw0")
+
+[node name="Slab" type="CSGBox3D" parent="." unique_id=1499102756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.027187012, 0.3, 0)
+material_override = SubResource("StandardMaterial3D_m4ira")
+size = Vector3(0.033569336, 0.7763672, 0.453125)
+
+[node name="Row1" type="Node3D" parent="." unique_id=982270780]
+
+[node name="Hump" type="CSGMesh3D" parent="Row1" unique_id=1598755886]
+transform = Transform3D(-8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0, 0, 0.2, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_75kfu")
+mesh = SubResource("CylinderMesh_nnw4l")
+
+[node name="Hump3" type="CSGMesh3D" parent="Row1" unique_id=634790234]
+transform = Transform3D(-8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0, 0, 0.2, 0, 0, -0.15)
+material_override = SubResource("StandardMaterial3D_75kfu")
+mesh = SubResource("CylinderMesh_nnw4l")
+
+[node name="Hump2" type="CSGMesh3D" parent="Row1" unique_id=1750993508]
+transform = Transform3D(-8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0, 0, 0.2, 0, 0, 0.15)
+material_override = SubResource("StandardMaterial3D_75kfu")
+mesh = SubResource("CylinderMesh_nnw4l")
+
+[node name="Row2" type="Node3D" parent="." unique_id=81143701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+
+[node name="Hump" type="CSGMesh3D" parent="Row2" unique_id=813603980]
+transform = Transform3D(-8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0, 0, 0.2, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_75kfu")
+mesh = SubResource("CylinderMesh_nnw4l")
+
+[node name="Hump3" type="CSGMesh3D" parent="Row2" unique_id=288630776]
+transform = Transform3D(-8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0, 0, 0.2, 0, 0, 0.15)
+material_override = SubResource("StandardMaterial3D_75kfu")
+mesh = SubResource("CylinderMesh_nnw4l")
+
+[node name="Hump2" type="CSGMesh3D" parent="Row2" unique_id=221199366]
+transform = Transform3D(-8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0, 0, 0.2, 0, 0, -0.15)
+material_override = SubResource("StandardMaterial3D_75kfu")
+mesh = SubResource("CylinderMesh_nnw4l")
+
+[node name="Row3" type="Node3D" parent="." unique_id=1757877253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+
+[node name="Hump" type="CSGMesh3D" parent="Row3" unique_id=2015062815]
+transform = Transform3D(-8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0, 0, 0.2, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_75kfu")
+mesh = SubResource("CylinderMesh_nnw4l")
+
+[node name="Hump3" type="CSGMesh3D" parent="Row3" unique_id=1647244510]
+transform = Transform3D(-8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0, 0, 0.2, 0, 0, 0.15)
+material_override = SubResource("StandardMaterial3D_75kfu")
+mesh = SubResource("CylinderMesh_nnw4l")
+
+[node name="Hump2" type="CSGMesh3D" parent="Row3" unique_id=66469846]
+transform = Transform3D(-8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0, 0, 0.2, 0, 0, -0.15)
+material_override = SubResource("StandardMaterial3D_75kfu")
+mesh = SubResource("CylinderMesh_nnw4l")
+
+[node name="Row4" type="Node3D" parent="." unique_id=566382617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+
+[node name="Hump" type="CSGMesh3D" parent="Row4" unique_id=1773091669]
+transform = Transform3D(-8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0, 0, 0.2, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_75kfu")
+mesh = SubResource("CylinderMesh_nnw4l")
+
+[node name="Hump3" type="CSGMesh3D" parent="Row4" unique_id=1254832199]
+transform = Transform3D(-8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0, 0, 0.2, 0, 0, 0.15)
+material_override = SubResource("StandardMaterial3D_75kfu")
+mesh = SubResource("CylinderMesh_nnw4l")
+
+[node name="Hump2" type="CSGMesh3D" parent="Row4" unique_id=1720180630]
+transform = Transform3D(-8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0, 0, 0.2, 0, 0, -0.15)
+material_override = SubResource("StandardMaterial3D_75kfu")
+mesh = SubResource("CylinderMesh_nnw4l")
+
+[node name="Row5" type="Node3D" parent="." unique_id=1066574750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="Row5" unique_id=1844286112]
+material_override = SubResource("StandardMaterial3D_il2c7")
+
+[node name="Hump" type="CSGMesh3D" parent="Row5/CSGCombiner3D" unique_id=132099270]
+transform = Transform3D(-8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0, 0, 0.2, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_75kfu")
+mesh = SubResource("CylinderMesh_nnw4l")
+
+[node name="Hump3" type="CSGMesh3D" parent="Row5/CSGCombiner3D" unique_id=1717593124]
+transform = Transform3D(-8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0, 0, 0.2, 0, 0, 0.15)
+material_override = SubResource("StandardMaterial3D_75kfu")
+mesh = SubResource("CylinderMesh_nnw4l")
+
+[node name="Hump2" type="CSGMesh3D" parent="Row5/CSGCombiner3D" unique_id=40067117]
+transform = Transform3D(-8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0, 0, 0.2, 0, 0, -0.15)
+material_override = SubResource("StandardMaterial3D_75kfu")
+mesh = SubResource("CylinderMesh_nnw4l")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1612222533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01670361, 0.22054785, 0)
+material_override = SubResource("StandardMaterial3D_nnw4l")
+size = Vector3(0.057795897, 0.6170957, 0.46777344)
+
+[node name="Label3D" type="Label3D" parent="." unique_id=2130945782]
+transform = Transform3D(-3.9287535e-08, -1.9161812e-08, 1, -0.43837115, 0.89879405, 0, -0.89879405, -0.43837115, -4.371139e-08, 0.02, 0.27263182, 0)
+text = "Choco"
+
+[node name="Label3D2" type="Label3D" parent="." unique_id=1866553694]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, 0.02, 0.026354983, 0)
+layers = 65
+text = "Push to Eat!"
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1537967524]
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1672834969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.027187012, 0.3, 0)
+shape = SubResource("ConcavePolygonShape3D_68qm7")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_body_entered"]

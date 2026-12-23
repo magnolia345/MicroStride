@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bx33if6ar3f8d"]
+
+[ext_resource type="Script" uid="uid://f5mntjhe3grf" path="res://Scripts/switch.gd" id="1_hinho"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nnw4l"]
+albedo_color = Color(0.3553137, 0.35531354, 0.35531357, 1)
+
+[node name="Switch" type="Node3D" unique_id=11389932]
+script = ExtResource("1_hinho")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1691430194]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node3D" unique_id=759968776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0024089813)
+material_override = SubResource("StandardMaterial3D_nnw4l")
+use_collision = true
+size = Vector3(0.036621094, 0.045654297, 0.014995575)
+
+[node name="Lever" type="Node3D" parent="Node3D" unique_id=984555091]
+transform = Transform3D(1, 0, 0, 0, 0.6333809, -0.7738402, 0, 0.7738402, 0.6333809, 0, 0, 0)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Node3D/Lever" unique_id=1524328931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015321909, 0.002365435)
+use_collision = true
+radius = 0.005
+height = 0.04
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Node3D/Lever" unique_id=2141270334]
+transform = Transform3D(-4.3711385e-08, 0.9999999, -4.3711385e-08, -2.9802322e-08, -4.371138e-08, -0.9999999, -0.9999999, -4.3711385e-08, 2.9802322e-08, 0, 0.035370357, 0.0023654345)
+use_collision = true
+radius = 0.005
+height = 0.04

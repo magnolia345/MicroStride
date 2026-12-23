@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://clpwy2vuu11sb"]
+
+[ext_resource type="Script" uid="uid://bnne0uvpdl3jo" path="res://Scenes/rigid_body_3d.gd" id="1_ego7h"]
+[ext_resource type="PackedScene" uid="uid://6ima4hq3uw3d" path="res://Assets/Decor/Crate/wooden_crate.glb" id="1_g2tbl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nnw4l"]
+size = Vector3(0.9729004, 0.78009033, 0.9785156)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nnw4l"]
+
+[node name="Box" type="Node3D" unique_id=305499271]
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1395141478]
+axis_lock_linear_x = true
+axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+script = ExtResource("1_ego7h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1077207115]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0.3500946, 0)
+shape = SubResource("BoxShape3D_nnw4l")
+
+[node name="Sketchfab_Scene" parent="RigidBody3D" unique_id=2127806646 instance=ExtResource("1_g2tbl")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Body" type="Node3D" parent="RigidBody3D" unique_id=1156689474]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=356370880]
+visible = false
+mesh = SubResource("BoxMesh_nnw4l")
