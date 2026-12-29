@@ -1,7 +1,7 @@
 # MicroStride
 You play as a very small player that needs to escape from many rooms, bypassing puzzles. You need to navigate yourself around the room. This game is mainly about parkour and puzzles.
 ## About
-Your goal is to escape from the school and avoid parkour. If you eat the chocolate bar, you get speed. 
+Your goal is to escape from the school and avoid dangerous things (eg the cat, and other things). If you eat the chocolate bar, you refill your stamina bar, which depletes whenever you sprint and doesn't refill automatically
 ### Story
 Your owner brought you to school with him secretly, but the teacher catches you, and takes you away. Both the teacher and the owner forget about you (what a careless owner), and you now need to escape the school.
 ## How to Play
