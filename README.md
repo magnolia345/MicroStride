@@ -36,7 +36,7 @@ Your owner brought you to school with him secretly, but the teacher catches you,
 - 3D models from Sketchfab (see Credits)
 
 ## Credits
-Link to credits of all assets/textures used: https://docs.google.com/document/d/1H58jbzxyHeVfIZTuYJrTyWL0a9U1iM77uwRM-WEgVDM/edit?tab=t.nw91d71dy4np
+Link to credits of all assets/textures used: https://docs.google.com/document/d/1JLBcaSZe6gMOzqvTEW_LPx3xqrunpm0O4cp-ClT9J8M/edit?usp=sharing 
 
 ## !!!SPOILERS!!!
 - LOOK AWAY!
