@@ -304,7 +304,6 @@ size = Vector3(114.75502, 0.229, 22.80755)
 
 [node name="Roof" type="CSGBox3D" parent="." unique_id=2119271413]
 transform = Transform3D(1, -1.4901161e-08, -1.4901161e-08, -1.4901161e-08, 1, -2.9802322e-08, -1.4901161e-08, 0, 1, 49.431183, 6.538694, 1.5776124)
-visible = false
 material_override = SubResource("StandardMaterial3D_pyn1s")
 use_collision = true
 size = Vector3(114.44489, 0.229, 20.660149)

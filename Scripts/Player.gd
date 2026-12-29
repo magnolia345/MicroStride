@@ -60,7 +60,8 @@ func _ready() -> void:
 	spring_arm.margin = 0.3
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	update_camera_mode()
-
+	if RenderingServer.get_current_rendering_method() == "gl_compatibility":
+		fix_hamster_material(self)
 
 func on_scroll_up(factor: float) -> void:
 	var scroll_amount: float = factor if factor > 0.0 else 1.0
@@ -77,6 +78,8 @@ func on_scroll_down(factor: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event is InputEventKey and event.pressed and not event.is_echo():
 		if event.keycode == KEY_R:
 			print("R key detected! Calling reset...")
@@ -399,3 +402,23 @@ func enable_collisions(node: Node) -> void:
 		return
 	for child in node.get_children():
 		enable_collisions(child)
+func fix_hamster_material(node: Node) -> void:
+	if node is MeshInstance3D:
+		if node.material_override is BaseMaterial3D:
+			var mat = node.material_override.duplicate()
+			mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+			mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+			node.material_override = mat
+
+		elif node.mesh != null:
+			for i in range(node.mesh.get_surface_count()):
+				var original = node.get_active_material(i)
+
+				if original is BaseMaterial3D:
+					var mat = original.duplicate()
+					mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+					mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+					node.set_surface_override_material(i, mat)
+
+	for child in node.get_children():
+		fix_hamster_material(child)
